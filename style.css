@@ -1,0 +1,186 @@
+:root {
+    --bg-color: #f0f2f5;
+    --card-bg: #ffffff;
+    --text-color: #333333;
+    --primary-color: #007bff;
+    --secondary-color: #28a745;
+    --error-color: #dc3545;
+    --border-radius: 8px;
+}
+
+[data-theme="dark"] {
+    --bg-color: #18191a;
+    --card-bg: #242526;
+    --text-color: #e4e6eb;
+    --primary-color: #3a3b3c;
+    --secondary-color: #4e4f50;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.3s, color 0.3s;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.controls .btn {
+    padding: 8px 12px;
+    cursor: pointer;
+    border: 1px solid var(--text-color);
+    background: var(--card-bg);
+    color: var(--text-color);
+    border-radius: var(--border-radius);
+}
+
+.search-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#search-form {
+    display: flex;
+    gap: 10px;
+}
+
+#search-input {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: var(--border-radius);
+}
+
+button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+}
+
+.btn-primary { background-color: #007bff; color: white; }
+.btn-secondary { background-color: #6c757d; color: white; }
+
+/* PERBAIKAN: Styling dasar tombol favorit agar teksnya jelas terlihat */
+.btn-fav {
+    padding: 6px 12px;
+    border: 1px solid var(--text-color);
+    border-radius: var(--border-radius);
+    color: var(--text-color);
+    background-color: transparent;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+/* Pembungkus luar Peta */
+#map-container {
+    width: 100%;
+    background-color: var(--card-bg);
+    padding: 10px;
+    border-radius: var(--border-radius);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Pengaturan Tinggi Peta Secara Mutlak Agar Tidak Pecah */
+#map {
+    height: 350px !important;
+    width: 100% !important;
+    border-radius: calc(var(--border-radius) - 2px);
+    z-index: 1;
+    display: block;
+    position: relative;
+}
+
+/* Penyelarasan gambar ubin peta agar tidak rusak bergeser */
+.leaflet-container {
+    overflow: hidden;
+}
+
+/* PERBAIKAN UTAMA: Mencegah gambar ubin peta hancur/terpotong akibat aturan CSS global */
+.leaflet-container img.leaflet-tile {
+    max-width: none !important;
+    max-height: none !important;
+    width: 256px !important;
+    height: 256px !important;
+}
+
+/* Menonaktifkan efek transisi CSS global pada komponen peta agar rendering ubin lancar */
+.leaflet-container * {
+    transition: none !important;
+}
+
+/* Modifikasi tampilan peta saat dark mode */
+[data-theme="dark"] #map {
+    filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%);
+}
+
+.weather-main-card, .weather-additional-card, .favorites-section {
+    background-color: var(--card-bg);
+    padding: 20px;
+    border-radius: var(--border-radius);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.weather-core {
+    text-align: center;
+    margin: 15px 0;
+}
+
+.temp-display {
+    font-size: 2.5rem;
+    font-weight: bold;
+}
+
+.weather-details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.loading { text-align: center; font-weight: bold; }
+.error-box { background-color: var(--error-color); color: white; padding: 10px; border-radius: var(--border-radius); }
+.hidden { display: none !important; }
+
+#favorites-list {
+    list-style: none;
+    margin-top: 10px;
+}
+
+#favorites-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #ccc;
+}
+
+.btn-delete { background-color: #dc3545; color: white; padding: 5px 10px; font-size: 0.8rem; }
+.fav-item-name { cursor: pointer; font-weight: bold; }

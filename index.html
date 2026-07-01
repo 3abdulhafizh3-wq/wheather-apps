@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App - Final Evaluation</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" />
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Weather App</h1>
+            <div class="controls">
+                <button id="theme-toggle" class="btn">Toggle Theme</button>
+                <button id="unit-toggle" class="btn">To °F</button>
+            </div>
+        </header>
+
+        <section class="search-section">
+            <form id="search-form">
+                <input type="text" id="search-input" placeholder="Masukkan nama kota..." required>
+                <button type="submit" class="btn-primary">Cari</button>
+            </form>
+            <button id="location-btn" class="btn-secondary">Gunakan Lokasi Saya</button>
+        </section>
+
+        <div id="map-container">
+            <div id="map"></div>
+        </div>
+
+        <div id="loading-indicator" class="loading hidden">Memuat data cuaca...</div>
+
+        <div id="error-message" class="error-box hidden"></div>
+
+        <main id="weather-dashboard" class="hidden">
+            <div class="weather-main-card">
+                <div class="card-header">
+                    <h2 id="city-name">Nama Kota</h2>
+                    <button id="fav-toggle-btn" class="btn-fav">☆ Favoritkan</button>
+                </div>
+                <div class="weather-core">
+                    <img id="weather-icon" src="" alt="Weather Icon">
+                    <div class="temp-display">
+                        <span id="current-temp">--</span><span class="unit-label">°C</span>
+                    </div>
+                    <p id="weather-condition">Kondisi Cuaca</p>
+                </div>
+                
+                <div class="weather-details-grid">
+                    <div><strong>Feels Like:</strong> <span id="feels-like">--</span></div>
+                    <div><strong>Humidity:</strong> <span id="humidity">--</span>%</div>
+                    <div><strong>Wind Speed:</strong> <span id="wind-speed">--</span> m/s</div>
+                    <div><strong>Pressure:</strong> <span id="pressure">--</span> hPa</div>
+                    <div><strong>Visibility:</strong> <span id="visibility">--</span> km</div>
+                </div>
+            </div>
+
+            <div class="weather-additional-card">
+                <h3>Informasi Tambahan</h3>
+                <div class="weather-details-grid">
+                    <div><strong>Max Temp:</strong> <span id="max-temp">--</span></div>
+                    <div><strong>Min Temp:</strong> <span id="min-temp">--</span></div>
+                    <div><strong>Sunrise:</strong> <span id="sunrise">--</span></div>
+                    <div><strong>Sunset:</strong> <span id="sunset">--</span></div>
+                </div>
+            </div>
+        </main>
+
+        <section class="favorites-section">
+            <h3>Kota Favorit Anda</h3>
+            <ul id="favorites-list"></ul>
+        </section>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+</html>
